@@ -1,0 +1,11 @@
+{
+   "posts" :[
+    {
+    "id":"4ddb",
+    "title":"Title 1",
+    "description":"Lorem ipsum is simple dummy text",
+    "images":"https://yandex.com/images/search?text=Great%20Barrier%20Reef&nl=1&source=morda",
+    "createdAt":"2026-2-12"
+    }
+   ]
+}
