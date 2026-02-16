@@ -23,6 +23,10 @@ const Navbar = ({ onLogout }) => {
                 <NavLink to="/create-post" className="nav-item">
                     <FaPlusSquare className="nav-icon"/>Create Post
                 </NavLink>
+
+                <NavLink to="/Analytics" className="nav-item">
+                    <FaPlusSquare className="nav-icon"/>Analytics
+                </NavLink>
             </div>
 
             <div className="navbar-actions">
