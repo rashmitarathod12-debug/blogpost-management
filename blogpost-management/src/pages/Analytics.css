@@ -48,10 +48,10 @@
     text-align: left;
     padding: 1rem;
     color: black;
-    border-bottom: ;
+    border-bottom: 2rem;
 }
 
-..analytics-table th{
+.analytics-table th{
     background-color: f3f5f9;
 
 }
@@ -99,3 +99,38 @@
         padding: 1rem;
     }
 }
+
+.analytics-table th.last-child,
+.analytics-table td.last-child{
+    text-align: center;
+}
+
+.analytics-table .edit-btn,
+.analytics-table .delete-btn{
+    padding: 0 5rem 0.75rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.2s;
+    background: transparent;
+}
+
+.analytics-table .edit-btn{
+    color: #2b82f6;
+}
+
+.analytics-table .edit-btn:hover{
+    background: #dbeafe;
+    transform: scale(1.1);
+}
+
+.analytics-table .delete-btn{
+    color: #ef4444;
+}
+
+.analytics-table .delete-btn:hover{
+    background: #fee2e2;
+    transform: scale(1.1);
+}
+

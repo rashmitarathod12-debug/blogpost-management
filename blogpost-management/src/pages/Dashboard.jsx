@@ -67,7 +67,7 @@ function Dashboard() {
               <div className="post-card" key={post.id}>
                 <div className="post-image-container">
                   <img
-                    src="https://yandex.com/images/search?text=Tropical%20island&nl=1&source=morda"
+                    src=""
                     alt={post.title}
                     className="post-card-image"
                   />

@@ -35,7 +35,7 @@ function CreatePost() {
  const isEditMode = !!id;
   useEffect(() => {
   if (isEditMode) {
-    fetch(`http://localhost:3001/posts/${id}`)
+    fetch(`http://localhost:3000/posts/${id}`)
       .then((res) => res.json())
       .then((post) => {
         setData({

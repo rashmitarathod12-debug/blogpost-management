@@ -6,6 +6,8 @@ import AuthGuard from "./Auth/AuthGuard";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CreatePost from "./pages/CreatePost";
+import PostDetails from "./pages/PostDetails";
+import Analytics from "./pages/Analytics";
 
 const DefaultRoute = () => {
   const authData = JSON.parse(localStorage.getItem("authData"));
@@ -51,7 +53,22 @@ function App() {
         </AuthGuard>
       ),
     },
-    
+    {
+      path:"/post/:id",
+      element:(
+        <AuthGuard required ={true}>
+          <PostDetails/>
+        </AuthGuard>
+      ),
+    },
+    {
+      path: "/analytics",
+      element: (
+        <AuthGuard required={true}>
+          <Analytics />
+        </AuthGuard>
+      ),
+    },  
   ]);
   return(
   <>
