@@ -2,7 +2,7 @@ import React from 'react';
 import "./Navbar.css";
 import { NavLink, useNavigate } from 'react-router-dom';
 import {useTheme} from '../Context/ThemeContext';
-import { FaBlog, FaHome, FaPlusSquare, FaSignOutAlt,FaSun,FaMoon } from 'react-icons/fa';
+import { FaBlog, FaHome, FaPlusSquare, FaSignOutAlt,FaStar,FaSun,FaMoon } from 'react-icons/fa';
 
 const Navbar = ({ onLogout }) => {
     const navigate = useNavigate();
@@ -35,6 +35,10 @@ const Navbar = ({ onLogout }) => {
 
                 <NavLink to="/Analytics" className="nav-item">
                     <FaPlusSquare className="nav-icon"/>Analytics
+                </NavLink>
+
+                <NavLink to="/Favorites" className="nav-item">
+                    <FaStar className="nav-icon"/>Favorites
                 </NavLink>
             </div>
 

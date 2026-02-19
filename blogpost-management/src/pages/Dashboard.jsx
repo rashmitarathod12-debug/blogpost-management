@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Navbar from "../Component/Navbar";
-import { FaPlus } from "react-icons/fa";
+import { FaPlus, FaStar } from "react-icons/fa";
 import { MdDelete, MdEdit } from "react-icons/md";
 import "./Dashboard.css";
 
@@ -40,17 +40,17 @@ function Dashboard() {
         <div className="dashboard-stats-overview">
           <div className="dash-card">
             <h3>Total Posts</h3>
-            <span className="dash-number">9</span>
+            <span className="dash-number">{posts.length}</span>
           </div>
 
           <div className="dash-card">
             <h3>Your Stories</h3>
-            <span className="dash-number">1</span>
+            <span className="dash-number">{posts.length}</span>
           </div>
 
           <div className="dash-card">
             <h3>Community Posts</h3>
-            <span className="dash-number">9</span>
+            <span className="dash-number">{posts.length}</span>
           </div>
         </div>
 
@@ -67,10 +67,13 @@ function Dashboard() {
               <div className="post-card" key={post.id}>
                 <div className="post-image-container">
                   <img
-                    src=""
+                    src="https://yandex.com/images/search?text=Beach&nl=1&source=morda"
                     alt={post.title}
                     className="post-card-image"
                   />
+                  <button className={"favorities-btn ${favorites.includes(post.id) ? 'active' : '')"}>
+                    <FaStar size={22} color="#ffffff"/>
+                  </button>
 
                   <div className="post-actions">
                     <button className="action-btn edit-btn" title="Edit Post">

@@ -8,6 +8,7 @@ import "react-toastify/dist/ReactToastify.css";
 import CreatePost from "./pages/CreatePost";
 import PostDetails from "./pages/PostDetails";
 import Analytics from "./pages/Analytics";
+import Favorites from "../pages/Favorites";
 
 const DefaultRoute = () => {
   const authData = JSON.parse(localStorage.getItem("authData"));
@@ -68,7 +69,15 @@ function App() {
           <Analytics />
         </AuthGuard>
       ),
-    },  
+    },
+    {
+      path: "/favorites",
+      element: (
+         <AuthGuard required={true}>
+           <Favorites />
+         </AuthGuard>
+       ),
+     },    
   ]);
   return(
   <>
