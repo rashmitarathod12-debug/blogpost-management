@@ -6,6 +6,8 @@ import "./Dashboard.css";
 
 function Dashboard() {
   const [posts, setPosts] = useState([]);
+  const [loading,setLoading] = useState([]);
+  const [favorites,setFavorites] = useState([]);
 
   const fetchData = async () => {
     try {
@@ -19,9 +21,28 @@ function Dashboard() {
   useEffect(() => {
     console.log("called after API", posts);
   }, [posts]);
-  useEffect(() => {
+
+  useEffect(() =>{
     fetchData();
+    const savedFavorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    setFavorites(savedFavorites);
   }, []);
+
+  const toggleFavorites = (e,postId) => {
+    let newFavorites
+    if (favorites.includes(postId)){
+      newFavorites = favorites.filter(id => id !== postId);
+      toast.info("Removed from favorites");
+    }
+    else{
+      newFavorites=[...favorites,postId];
+      toast.suceess("Added to favorites");
+    }
+
+    setFavorites(newFavorites);
+    localStorage.setItem('favorites',
+      JSON.stringify(newFavorites));
+  }
 
   return (
     <div className="dashboard-page">
@@ -67,11 +88,12 @@ function Dashboard() {
               <div className="post-card" key={post.id}>
                 <div className="post-image-container">
                   <img
-                    src="https://yandex.com/images/search?text=Beach&nl=1&source=morda"
+                    src={post.imageurl}
                     alt={post.title}
                     className="post-card-image"
                   />
-                  <button className={"favorities-btn ${favorites.includes(post.id) ? 'active' : '')"}>
+                  <button className={"favorities-btn ${favorites.includes(post.id) ? 'active' : '')"} 
+                    onClick={(e) => toggleFavorites(e,post.id)}>
                     <FaStar size={22} color="#ffffff"/>
                   </button>
 

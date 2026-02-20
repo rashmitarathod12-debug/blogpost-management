@@ -1,8 +1,53 @@
-import { MdDeleteSweep,MdOpenInNew} from "react-icons";
+import { MdDeleteSweep,MdOpenInNew} from "react-icons/md";
+import { FaRegStar } from "react-icons/fa";
 import Navbar from "../Component/Navbar";
-import "./pages/Favorites.css";
+import "./Favorites.css";
+import { useState ,useEffect} from "react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const Favorites = () => {
+    const [posts,setPosts] = useState([]);
+    const [favorites,setFavorites] = useState([]);
+    const navigate = useNavigate();
+
+    useEffect(() =>{
+        const savedFavorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+        setFavorites(savedFavorites);
+        fetchPosts();
+      }, []);
+
+      const fetchPosts = async () => {
+        try{
+            const response = await fetch('http://localhost:5001/posts');
+            const data = await response.json();
+            if(Array.isArray(data)){
+                setPosts(data);
+            }
+        }catch(error){
+            console.error("error fetching posts:",error);
+        }
+      };
+
+      const removeFavorites = (postId) =>{
+        const currentFavorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+        const newFavorites = currentFavorites.filter(id => id !== postId)
+
+        localStorage.setItem('favorites',JSON.stringify(newFavorites));
+        setFavorites(newFavorites);
+        toast.info("removed from collection");
+      }
+
+      const clearAllFavorites = () => {
+        if (window.confirm("Clear all your saved posts?")){
+            localStorage.setItem('favorites','[]');
+            setFavorites([]);
+            toast.info("collection cleared");
+        }
+      };
+
+      const favoritePosts = posts.filter(post => favorites.includes(post.id));
+
     return(
         <div className="favorites-page-container">
             <Navbar/>
@@ -16,12 +61,12 @@ const Favorites = () => {
                 </div>
 
                 <div className="favorites-content">
-                    <div className="favorites.header">
+                    <div className="favorites-header">
                         <h2>curated collection
-                            <span className="count-badge">3</span>
+                            <span className="count-badge">{favoritePosts.length}</span>
                         </h2>
 
-                        <button className="clear-all-btn">
+                        <button className="clear-all-btn" onClick={clearAllFavorites}>
                             <MdDeleteSweep size={20} />Clear List
                         </button>
                     </div>
@@ -40,7 +85,7 @@ const Favorites = () => {
 
                     <div className="favorites-grid">
                         <div className="fav-card">
-                            <div className="fav-crad-image">
+                            <div className="fav-card-image">
                                 <img
                                 src=""
                                 alt="Sample Post"/>
